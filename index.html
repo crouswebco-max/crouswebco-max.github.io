@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://crouswebco.pages.dev/">
 <meta property="og:title" content="Crous WebCo · Websites for local businesses">
 <meta property="og:description" content="Immersive, phone-friendly websites for small businesses. Get a free homepage mock-up before you commit.">
-<meta property="og:image" content="https://crouswebco.pages.dev/img/sobella-new.jpg">
+<meta property="og:image" content="https://crouswebco.pages.dev/img/juan.jpg">
 <meta property="og:url" content="https://crouswebco.pages.dev/">
 <meta property="og:type" content="website">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Crous WebCo","url":"https://crouswebco.pages.dev/","email":"crouswebco@gmail.com","telephone":"+447449827781","image":"https://crouswebco.pages.dev/images/juan.jpg","founder":{"@type":"Person","name":"Juan Crous"},"description":"Thoughtful, phone-friendly websites and design for small businesses on the Wirral and in Liverpool, with a free homepage mock-up first.","address":{"@type":"PostalAddress","addressLocality":"Wallasey","addressRegion":"Merseyside","addressCountry":"GB"},"areaServed":["Wirral","Wallasey","Birkenhead","Liverpool","Merseyside"],"priceRange":"£–££","makesOffer":[{"@type":"Offer","name":"Website","price":"350","priceCurrency":"GBP"},{"@type":"Offer","name":"Website with admin panel","price":"650","priceCurrency":"GBP"},{"@type":"Offer","name":"Website refresh","price":"350","priceCurrency":"GBP"},{"@type":"Offer","name":"Google Business Profile setup","price":"75","priceCurrency":"GBP"},{"@type":"Offer","name":"Social media starter kit","price":"150","priceCurrency":"GBP"},{"@type":"Offer","name":"Website Care (monthly)","price":"45","priceCurrency":"GBP"}]}</script>
@@ -124,7 +124,7 @@ footer a:hover{color:var(--blue)}
 </head>
 <body>
 <div class="cursor" id="cursor"></div>
-<nav><a class="logo" href="#">CROUS·WEBCO</a><div class="links"><a href="#case">Work</a><a href="#make">Prices</a><a href="#how">How it works</a><a href="#start">Free mock-up</a></div><a class="mono" href="#start" style="color:#fff">Start →</a></nav>
+<nav><a class="logo" href="#">CROUS·WEBCO</a><div class="links"><a href="#make">Prices</a><a href="#how">How it works</a><a href="#start">Free mock-up</a></div><a class="mono" href="#start" style="color:#fff">Start →</a></nav>
 
 <section id="open">
   <div class="stage">
@@ -133,22 +133,13 @@ footer a:hover{color:var(--blue)}
       <h1 class="serif" id="h1"><span class="w"><i>Bring</i></span> <span class="w"><i>people</i></span><br><span class="w"><i>into</i></span> <span class="w"><i>your</i></span><br><span class="w"><i><em>business.</em></i></span></h1>
       <div class="sub"><p>Websites for local businesses that feel like a big studio made them, at a price that makes sense for a small one.</p><a class="btn" href="#start">Get a free mock-up →</a></div>
     </div>
-    <div class="device phone" id="device"><div class="screen"><img id="strip" src="img/sobella-strip.jpg" alt="So Bella's new website on a phone"></div></div>
-    <p class="tag mono" id="tag">Client work · So Bella Hair &amp; Beauty, Leigh</p>
+    <div class="device phone" id="device" aria-hidden="true"><div class="screen" style="display:grid;place-items:center;padding:12%;background:linear-gradient(145deg,#101316,#283b70);color:#f5f3ee;text-align:center"><div><p class="mono" style="margin-bottom:16px">CROUS·WEBCO</p><p class="serif" style="font-size:clamp(2.2rem,5vw,4.5rem);line-height:.9">Your business<br><em>belongs online.</em></p></div></div></div>
+    <p class="tag mono" id="tag">Independent studio · Wallasey, Wirral</p>
   </div>
 </section>
 
 <section id="belief">
   <div class="stage"><p class="serif" id="sentence">Every local business deserves a website people actually remember, and one that brings them in through the door.</p></div>
-</section>
-
-<section id="case">
-  <div class="head">
-    <div><p class="mono">Case study · So Bella Hair &amp; Beauty</p><h2 class="serif">Before, and <em>after.</em></h2></div>
-    <p>Drag across. A solo stylist's site, rebuilt around her own signature (the almond nail), with her prices, her work and booking straight to WhatsApp.</p>
-  </div>
-  <div class="compare" id="compare"><img src="img/sobella-old.jpg" alt="Before"><img class="new" src="img/sobella-new.jpg" alt="After"><span class="lab lb">Before</span><span class="lab ln">After</span><div class="bar"></div><div class="knob">⟷</div></div>
-  <div class="facts"><div><span class="mono">Booking</span><b>One tap</b>Every treatment books on WhatsApp</div><div><span class="mono">Her shape</span><b>The nail</b>Every photo framed in it</div><div><span class="mono">Her edits</span><b>Admin panel</b>Photos, reviews and hours</div><div><span class="mono">Phones</span><b>First</b>Built for the thumb</div></div>
 </section>
 
 <section id="make">
@@ -196,14 +187,13 @@ footer a:hover{color:var(--blue)}
 gsap.registerPlugin(ScrollTrigger);
 const lenis = new Lenis({ lerp: 0.08 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
 
-// 1. Words rise in; then a phone rises, grows to fill the view and scrolls through real client work
+// 1. Words rise in; then the studio card rises to fill the view.
 gsap.from('#h1 .w i', { yPercent: 110, duration: 1.2, ease: 'power4.out', stagger: .08, delay: .2 });
 gsap.from('#open .sub', { opacity: 0, y: 30, duration: 1.2, delay: .9 });
 const tl = gsap.timeline({ scrollTrigger: { trigger: '#open', start: 'top top', end: 'bottom bottom', scrub: 1 } });
 tl.to('#copy', { opacity: 0, scale: .92, duration: .3 }, 0)
   .to('#device', { y: 0, duration: .3, ease: 'power2.out' }, 0.05)
   .to('#device', { scale: () => Math.min(1.25, (innerHeight * 0.86) / 680), duration: .2, ease: 'power2.out' }, 0.3)
-  .to('#strip', { y: () => -(document.getElementById('strip').offsetHeight - 680), duration: .62, ease: 'none' }, 0.36)
   .to('#tag', { opacity: 1, duration: .1 }, 0.5);
 
 // 2. The sentence writes itself
@@ -212,20 +202,12 @@ s.innerHTML = s.textContent.split('').map(c => c === ' ' ? ' ' : `<span class="c
 const chars = s.querySelectorAll('.ch');
 ScrollTrigger.create({ trigger: '#belief', start: 'top 60%', end: 'bottom bottom', scrub: true, onUpdate: t => chars.forEach((c, i) => c.style.opacity = Math.min(1, Math.max(.13, (t.progress * chars.length * 1.15 - i) / 6))) });
 
-// 3. Before / after: drag, or let it play as you arrive
-const cmp = document.getElementById('compare'); let drag = false;
-const cut = v => cmp.style.setProperty('--cut', Math.max(0, Math.min(100, v)) + '%');
-const v = { v: 90 }; gsap.to(v, { v: 15, duration: 2.4, ease: 'power2.inOut', onUpdate: () => !drag && cut(v.v), scrollTrigger: { trigger: '#case', start: 'top 45%' } });
-const mv = e => { const r = cmp.getBoundingClientRect(); cut((e.clientX - r.left) / r.width * 100); };
-cmp.addEventListener('pointerdown', e => { drag = true; mv(e); }); addEventListener('pointermove', e => drag && mv(e)); addEventListener('pointerup', () => drag = false);
-gsap.from('#case h2, #case .head p', { y: 50, opacity: 0, stagger: .1, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '#case', start: 'top 70%' } });
-
-// 4. Offers slide sideways
+// 3. Offers slide sideways
 const track = document.getElementById('track');
 const dist = () => track.scrollWidth - innerWidth + innerWidth * 0.06;
 gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#make', pin: '#make .pin', start: 'top top', end: () => '+=' + dist(), scrub: .7, invalidateOnRefresh: true, onUpdate: t => document.getElementById('prog').style.width = t.progress * 100 + '%' } });
 
-// 5–7. Steps, me and the call to action arrive softly
+// 4–6. Steps, me and the call to action arrive softly
 gsap.utils.toArray('.step').forEach(st => gsap.from(st, { opacity: 0, y: 60, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: st, start: 'top 82%' } }));
 gsap.from('#me .photo', { clipPath: 'inset(40% 30% 40% 30% round 44px)', duration: 1.4, ease: 'power3.inOut', scrollTrigger: { trigger: '#me', start: 'top 70%' } });
 gsap.from('#me h2, #me p', { y: 40, opacity: 0, stagger: .1, duration: 1.1, scrollTrigger: { trigger: '#me', start: 'top 65%' } });
@@ -233,7 +215,7 @@ gsap.from('#start h2, #start p, #start .row', { y: 60, opacity: 0, stagger: .12,
 
 const cur = document.getElementById('cursor');
 addEventListener('pointermove', e => gsap.to(cur, { x: e.clientX, y: e.clientY, duration: .25 }));
-document.querySelectorAll('a,.compare').forEach(el => { el.addEventListener('pointerenter', () => cur.classList.add('big')); el.addEventListener('pointerleave', () => cur.classList.remove('big')); });
+document.querySelectorAll('a').forEach(el => { el.addEventListener('pointerenter', () => cur.classList.add('big')); el.addEventListener('pointerleave', () => cur.classList.remove('big')); });
 document.querySelectorAll('.btn').forEach(b => { b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .25, y: (e.clientY - r.top - r.height / 2) * .35, duration: .4 }); }); b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: .7, ease: 'elastic.out(1,.4)' })); });
 </script>
 </body>
