@@ -281,8 +281,9 @@ document.querySelectorAll('.btn').forEach(b => { b.addEventListener('pointermove
 <script>(()=>{const f=document.getElementById("ask");if(!f)return;const st=document.getElementById("askStatus"),b=f.querySelector("button[type=submit]"),lbl=b.textContent;
 f.addEventListener("submit",async e=>{e.preventDefault();if(f._honey&&f._honey.value)return;b.disabled=true;b.textContent="Sending…";st.className="status";st.textContent="";
 const next=f.querySelector("[name=_next]").value;
-try{const r=await fetch(f.action.replace("formsubmit.co/","formsubmit.co/ajax/"),{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)});const d=await r.json().catch(()=>({}));
+const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);
+try{const r=await fetch(f.action.replace("formsubmit.co/","formsubmit.co/ajax/"),{method:"POST",headers:{Accept:"application/json"},body:new FormData(f),signal:ac.signal});clearTimeout(tm);const d=await r.json().catch(()=>({}));
 if(r.ok&&String(d.success)==="true"){location.href=next;return}throw new Error(d.message||"Something went wrong.")}
-catch(err){st.className="status err";st.innerHTML="Sorry, that didn't send ("+String(err.message).replace(/[<>&]/g,"")+"). Please <a href=\"https://wa.me/447449827781?text=Hi%20Juan!%20I'd%20love%20a%20free%20mock-up%20for%20my%20business.\">WhatsApp me</a> or email crouswebco@gmail.com.";b.disabled=false;b.textContent=lbl}})})()</script>
+catch(err){clearTimeout(tm);if(err.name==="AbortError")err=new Error("the form service is not responding");st.className="status err";st.innerHTML="Sorry, that didn't send ("+String(err.message).replace(/[<>&]/g,"")+"). Please <a href=\"https://wa.me/447449827781?text=Hi%20Juan!%20I'd%20love%20a%20free%20mock-up%20for%20my%20business.\">WhatsApp me</a> or email crouswebco@gmail.com.";b.disabled=false;b.textContent=lbl}})})()</script>
 </body>
 </html>
