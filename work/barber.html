@@ -1,10 +1,11 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Ferry Cut · Concept by Crous WebCo</title><meta name="robots" content="noindex">
+<title>The Ferry Cut · Concept by Crous WebCo</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="robots" content="noindex">
 <meta name="description" content="A concept homepage by Crous WebCo for a made-up barber shop in Birkenhead. Not a real business.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500&family=DM+Mono:wght@500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0b0c;--fg:#ece7dd;--gold:#c9a24a;--gold2:#ecd28f;--soft:#161618;--line:rgba(236,231,221,.1)}
-*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+*{margin:0;padding:0;box-sizing:border-box}html,body{overflow-x:clip}html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--fg);font:400 17px/1.7 'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:70;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -57,7 +58,7 @@ h2{font-size:clamp(3.5rem,11vw,9rem);margin:2vh 0 7vh}
 /* reviews */
 .quote{font:italic 400 clamp(2rem,4.5vw,3.8rem)/1.15 'Playfair Display',serif;max-width:1100px;min-height:3.6em;transition:opacity .5s}
 .who{margin-top:4vh;opacity:.6}
-.dots{display:flex;gap:10px;margin-top:4vh}.dots button{width:40px;height:3px;background:var(--line)}.dots button.on{background:var(--gold)}
+.dots{display:flex;gap:10px;margin-top:4vh}.dots button{width:40px;height:28px;background:linear-gradient(var(--line),var(--line)) center/100% 3px no-repeat}.dots button.on{background:linear-gradient(var(--gold),var(--gold)) center/100% 3px no-repeat}
 /* booking */
 #book{background:var(--soft);display:grid;grid-template-columns:.9fr 1.1fr;gap:6vw}
 .step{margin-bottom:30px}.step .mono{opacity:.6;margin-bottom:12px;display:block}
