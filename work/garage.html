@@ -1,0 +1,169 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dock Road Motors · Concept by Crous WebCo</title><meta name="robots" content="noindex">
+<meta name="description" content="A concept homepage by Crous WebCo for a made-up garage in Wallasey. Not a real business.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,800;125,900&family=Inter:wght@400;500&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1421;--navy2:#0f1d2e;--steel:#1a2c42;--fg:#eef2f6;--orange:#ff6a2b;--amber:#ffb23e;--line:rgba(238,242,246,.1)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--fg);font:400 17px/1.7 'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit;background:none;border:0}button{cursor:pointer}
+.d{font-family:'Archivo',sans-serif;font-weight:900;font-stretch:125%;letter-spacing:-.03em;line-height:.9;text-transform:uppercase}
+.d em{font-style:normal;color:var(--orange)}
+.mono{font:500 11px 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase}
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(16,19,22,.92);backdrop-filter:blur(8px);color:#f5f3ee;font:500 11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;padding:10px 5vw;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.bar a{color:#92b5ff}
+nav{position:fixed;top:38px;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:rgba(10,20,33,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .logo{font:900 1.1rem 'Archivo';font-stretch:125%;letter-spacing:.02em;display:flex;align-items:center;gap:10px}nav .logo i{width:22px;height:22px;border-radius:50%;border:3px solid var(--orange);border-right-color:transparent}
+nav .links{display:flex;gap:28px;opacity:.8}nav .tel{color:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:18px 30px;border-radius:8px;background:var(--orange);color:#fff;font:500 12px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px rgba(255,106,43,.7)}
+/* hero */
+header{min-height:100vh;padding:22vh 6vw 10vh;display:grid;grid-template-columns:1.15fr .85fr;gap:5vw;align-items:center;position:relative;overflow:hidden;
+ background:linear-gradient(rgba(238,242,246,.035) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,rgba(238,242,246,.035) 1px,transparent 1px) 0 0/60px 60px,radial-gradient(80% 70% at 75% 40%,#163454,var(--navy) 70%)}
+header h1{font-size:clamp(3.2rem,9vw,8.5rem)}
+header h1 span{display:block;opacity:0;transform:translateX(-40px);animation:in 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+header p{max-width:30rem;opacity:.8;margin:4vh 0}
+/* reg checker */
+.reg{display:flex;max-width:min(440px,100%);border-radius:10px;overflow:hidden;box-shadow:0 20px 50px -20px rgba(0,0,0,.7)}
+.reg .gb{background:#1d4ed8;color:#fff;display:grid;place-items:center;padding:0 12px;font:700 13px 'Inter'}
+.reg input{flex:1;min-width:0;background:#f5c518;color:#111;font:900 1.9rem 'Archivo';font-stretch:100%;letter-spacing:.06em;text-transform:uppercase;padding:12px 16px;outline:0}
+.reg input::placeholder{color:rgba(17,17,17,.35)}
+.reg button{background:#111;color:var(--amber);padding:0 20px;font:500 11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase}
+.res{margin-top:16px;padding:18px 20px;border-radius:10px;background:var(--steel);border-left:3px solid var(--orange);display:none;max-width:440px}.res.show{display:block;animation:in .6s}
+/* gauge */
+.gauge{position:relative;justify-self:center;width:min(440px,80vw);aspect-ratio:1}
+.gauge svg{width:100%;height:100%;overflow:visible}
+.gauge .read{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding-top:52%}
+.gauge .read b{font:900 4.5rem 'Archivo';font-stretch:125%;line-height:1}
+#needle{transform-origin:220px 220px;transition:transform 1.6s cubic-bezier(.3,1.4,.4,1)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.stats div{padding:5vh 3vw;border-right:1px solid var(--line)}.stats div:last-child{border:0}
+.stats b{display:block;font:900 clamp(2.2rem,4vw,3.6rem) 'Archivo';font-stretch:125%;color:var(--orange);line-height:1.1}
+section{padding:16vh 6vw;position:relative}
+h2{font-size:clamp(2.6rem,7vw,6rem);margin:2vh 0 7vh}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.s{padding:34px;border-radius:16px;background:var(--navy2);border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.s::after{content:'';position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(rgba(255,106,43,.35),transparent 70%);opacity:0;transition:opacity .5s}
+.s:hover{transform:translateY(-6px);border-color:rgba(255,106,43,.5)}.s:hover::after{opacity:1}
+.s svg{width:44px;height:44px;stroke:var(--orange);fill:none;stroke-width:1.6;margin-bottom:24px}
+.s h3{font:900 1.5rem 'Archivo';font-stretch:115%;text-transform:uppercase;letter-spacing:-.01em}.s p{opacity:.65;font-size:15px;margin:8px 0 20px}
+.s .p{font:500 14px 'DM Mono';color:var(--amber)}
+/* tracker */
+#track{background:var(--fg);color:var(--navy)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin-top:4vh}
+.steps::before{content:'';position:absolute;top:22px;left:12.5%;right:12.5%;height:3px;background:rgba(10,20,33,.12)}
+.steps .fill{position:absolute;top:22px;left:12.5%;height:3px;background:var(--orange);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.st{text-align:center;position:relative;padding:0 10px}
+.st i{display:grid;place-items:center;width:47px;height:47px;margin:0 auto 18px;border-radius:50%;background:#fff;border:3px solid rgba(10,20,33,.15);font:500 14px 'DM Mono';font-style:normal;transition:.5s}
+.st.on i{background:var(--orange);border-color:var(--orange);color:#fff}
+.st b{font:900 1.1rem 'Archivo';font-stretch:115%;text-transform:uppercase}.st p{font-size:14px;opacity:.6}
+/* quote */
+#book{display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+.calc{background:var(--navy2);border:1px solid var(--line);border-radius:18px;padding:34px}
+.calc label{display:block;margin-bottom:12px;opacity:.65}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.opts button{padding:12px 16px;border-radius:8px;border:1px solid var(--line);font:500 13px 'DM Mono';transition:.25s}.opts button:hover{border-color:var(--orange)}
+.opts button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.total{display:flex;justify-content:space-between;align-items:end;padding-top:22px;border-top:1px solid var(--line);margin-bottom:22px}
+.total b{font:900 3rem 'Archivo';font-stretch:125%;line-height:1}
+.calc .btn{width:100%;justify-content:center}
+.revs{display:grid;gap:16px;margin-top:5vh}.rv{padding:24px;border-radius:14px;background:var(--navy2);border:1px solid var(--line)}.rv .s5{color:var(--amber);letter-spacing:3px;font-size:14px}.rv p{margin:8px 0}.rv small{opacity:.55}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,calc(100% + 60px));background:var(--orange);color:#fff;padding:18px 26px;border-radius:12px;z-index:60;transition:transform .6s cubic-bezier(.2,.8,.2,1);max-width:90vw}.toast.show{transform:translate(-50%,0)}
+footer{padding:8vh 6vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;border-top:1px solid var(--line);font-size:14px;opacity:.7}
+.rise{opacity:0;transform:translateY(50px);transition:1s cubic-bezier(.2,.8,.2,1)}.rise.in{opacity:1;transform:none}
+@media(max-width:860px){nav .tel{display:none}header>div{min-width:0}.reg input{font-size:1.4rem}.reg button{padding:0 12px}header{grid-template-columns:1fr;padding-top:18vh}.gauge{width:70vw}nav .links{display:none}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.svc{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr;gap:5vh 0}.steps::before,.steps .fill{display:none}#book{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,header h1 span{opacity:1;transform:none}}
+.embed .bar{display:none}.embed nav{top:0}@media(max-width:600px){.bar .x{display:none}}
+</style></head><body>
+<div class="bar"><span>Concept site<span class="x"> · made-up business · by Crous WebCo</span></span><a href="../#work">← Back to Crous WebCo</a></div>
+<nav><a class="logo" href="#"><i></i>Dock Road Motors</a><div class="links mono"><a href="#services">Services</a><a href="#track">How it works</a><a href="#book">Quote</a></div><a class="mono tel" href="#book">0151 000 0000</a></nav>
+
+<header>
+  <div>
+    <p class="mono" style="color:var(--orange)">MOT · Servicing · Repairs · Wallasey</p>
+    <h1 class="d"><span>Honest fixes.</span><span style="animation-delay:.15s"><em>Fixed</em> prices.</span></h1>
+    <p>Family-run garage. We call you before any extra work, every time. No surprises on the bill.</p>
+    <form class="reg" id="reg"><span class="gb">GB</span><input id="plate" maxlength="8" placeholder="AB12 CDE" aria-label="Registration"><button>Check MOT</button></form>
+    <div class="res" id="res"></div>
+  </div>
+  <div class="gauge" aria-hidden="true">
+    <svg viewBox="0 0 440 440"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#ffb23e"/><stop offset="1" stop-color="#ff6a2b"/></linearGradient></defs>
+      <circle cx="220" cy="220" r="200" fill="#0f1d2e" stroke="rgba(238,242,246,.08)" stroke-width="2"/>
+      <path d="M78 362A200 200 0 1 1 362 362" fill="none" stroke="rgba(238,242,246,.08)" stroke-width="14" stroke-linecap="round"/>
+      <path id="arc" d="M78 362A200 200 0 1 1 362 362" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="943" stroke-dashoffset="943" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/>
+      <g id="ticks"></g>
+      <g id="needle"><path d="M216 220L220 70L224 220Z" fill="#ff6a2b"/><circle cx="220" cy="220" r="14" fill="#eef2f6"/></g>
+    </svg>
+    <div class="read"><b id="score">0</b><span class="mono" style="opacity:.6">MOT pass rate %</span></div>
+  </div>
+</header>
+
+<div class="stats">
+  <div><b data-n="25">0</b><span class="mono" style="opacity:.6">Years in Wallasey</span></div>
+  <div><b data-n="4800">0</b><span class="mono" style="opacity:.6">MOTs done</span></div>
+  <div><b data-n="12">0</b><span class="mono" style="opacity:.6">Month warranty</span></div>
+  <div><b data-n="4.9" data-f="1">0</b><span class="mono" style="opacity:.6">Google rating</span></div>
+</div>
+
+<section id="services"><p class="mono" style="color:var(--orange)">Services</p><h2 class="d rise">What we <em>fix.</em></h2>
+  <div class="svc">
+    <div class="s rise"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 12v12l8 6"/></svg><h3>MOT</h3><p>Same-day tests, free retest within 10 days.</p><span class="p">£35 · 45 min</span></div>
+    <div class="s rise" style="transition-delay:.08s"><svg viewBox="0 0 48 48"><path d="M10 34l14-20 14 20z"/><path d="M24 22v6M24 31v1"/></svg><h3>Diagnostics</h3><p>Warning light on? We'll read the codes and explain them.</p><span class="p">£45 · 30 min</span></div>
+    <div class="s rise" style="transition-delay:.16s"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="5"/><path d="M24 8v6M24 34v6M8 24h6M34 24h6"/></svg><h3>Tyres</h3><p>Budget to premium, fitted and balanced while you wait.</p><span class="p">From £55</span></div>
+    <div class="s rise"><svg viewBox="0 0 48 48"><rect x="8" y="14" width="32" height="20" rx="3"/><path d="M14 14v-4h8v4M26 14v-4h8v4"/></svg><h3>Servicing</h3><p>Interim and full services that keep your warranty intact.</p><span class="p">From £129</span></div>
+    <div class="s rise" style="transition-delay:.08s"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="7"/></svg><h3>Brakes</h3><p>Pads, discs and fluid, with a free brake check.</p><span class="p">From £89</span></div>
+    <div class="s rise" style="transition-delay:.16s"><svg viewBox="0 0 48 48"><path d="M8 30h32M12 30l4-10h16l4 10"/><circle cx="15" cy="34" r="3"/><circle cx="33" cy="34" r="3"/></svg><h3>Air con</h3><p>Re-gas and leak test, ready for summer.</p><span class="p">£59 · 1 hr</span></div>
+  </div>
+</section>
+
+<section id="track"><p class="mono" style="color:var(--orange)">How it works</p><h2 class="d rise">No surprises. <em>Ever.</em></h2>
+  <div class="steps rise" id="steps"><div class="fill" id="fill"></div>
+    <div class="st"><i>01</i><b>Book</b><p>Online or by phone, at a fixed price.</p></div>
+    <div class="st"><i>02</i><b>Drop off</b><p>Free lift to Wallasey Village station.</p></div>
+    <div class="st"><i>03</i><b>We call you</b><p>Photos and a price before any extra work.</p></div>
+    <div class="st"><i>04</i><b>Ready</b><p>Text when it's done. Pay on collection.</p></div>
+  </div>
+</section>
+
+<section id="book"><div class="rise"><p class="mono" style="color:var(--orange)">Instant quote</p><h2 class="d">Know the price <em>first.</em></h2>
+  <p style="opacity:.75;max-width:28rem">Pick what you need and see the price straight away. No call-backs, no hidden extras.</p>
+  <div class="revs"><div class="rv"><span class="s5">★★★★★</span><p>"Rang me with photos before doing anything. Never had that from a garage."</p><small>Mark · Google</small></div><div class="rv"><span class="s5">★★★★★</span><p>"MOT done in 40 minutes and the price was exactly what the site said."</p><small>Ellie · Google</small></div></div></div>
+  <form class="calc rise" id="calc">
+    <label class="mono">Car size</label><div class="opts" data-g="size" data-single><button type="button" data-m="1" class="on">Small</button><button type="button" data-m="1.15">Family</button><button type="button" data-m="1.3">SUV / Van</button></div>
+    <label class="mono">Services (pick any)</label><div class="opts" data-g="jobs"><button type="button" data-p="35" class="on">MOT</button><button type="button" data-p="129">Full service</button><button type="button" data-p="89">Brakes</button><button type="button" data-p="59">Air con</button><button type="button" data-p="45">Diagnostics</button></div>
+    <div class="total"><div><span class="mono" style="opacity:.6">Estimated total</span><br><b id="tot">£35</b></div><span class="mono" style="opacity:.6" id="save"></span></div>
+    <button class="btn" type="submit">Book this →</button>
+  </form>
+</section>
+
+<footer><span>Dock Road Motors · Wallasey · Mon–Fri 8–6 · Sat 8–1</span><span>Concept by <a href="../" style="text-decoration:underline">Crous WebCo</a></span></footer>
+<div class="toast" id="toast"></div>
+
+<script>if(window.self!==window.top)document.body.classList.add("embed");
+
+// gauge ticks + animate in
+const tk=document.getElementById('ticks');for(let i=0;i<=40;i++){const a=(-225+i*270/40)*Math.PI/180,r1=i%5?176:166,r2=186;tk.innerHTML+=`<line x1="${220+Math.cos(a)*r1}" y1="${220+Math.sin(a)*r1}" x2="${220+Math.cos(a)*r2}" y2="${220+Math.sin(a)*r2}" stroke="rgba(238,242,246,${i%5?.2:.6})" stroke-width="2"/>`}
+function setGauge(v){document.getElementById('needle').style.transform=`rotate(${-135+v/100*270}deg)`;document.getElementById('arc').style.strokeDashoffset=943*(1-v/100);
+ const s=document.getElementById('score'),st=+s.textContent,t0=performance.now();(function f(n){const p=Math.min((n-t0)/1400,1);s.textContent=Math.round(st+(v-st)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+document.getElementById('needle').style.transform='rotate(-135deg)';setTimeout(()=>setGauge(96),400);
+// reg check (demo)
+document.getElementById('reg').onsubmit=e=>{e.preventDefault();const p=document.getElementById('plate').value.trim().toUpperCase()||'AB12 CDE';
+ let h=0;for(const ch of p)h=(h*31+ch.charCodeAt(0))%997;const d=new Date();d.setDate(d.getDate()+20+h%300);
+ const r=document.getElementById('res');r.innerHTML=`<span class="mono" style="color:var(--amber)">${p} · demo result</span><br>MOT due <b>${d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</b>. Book now and we'll remind you a month before.`;r.classList.add('show');setGauge(80+h%20)};
+// counters
+const cnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cnt.unobserve(e.target);const el=e.target,n=+el.dataset.n,f=el.dataset.f,t0=performance.now();
+ (function tick(t){const p=Math.min((t-t0)/1600,1),v=n*(1-Math.pow(1-p,3));el.textContent=f?v.toFixed(1):Math.round(v).toLocaleString('en-GB')+(n>100?'+':'');if(p<1)requestAnimationFrame(tick)})(t0)}),{threshold:.5});
+document.querySelectorAll('[data-n]').forEach(el=>cnt.observe(el));
+// tracker
+const steps=[...document.querySelectorAll('.st')],fill=document.getElementById('fill');let si=0,run=false;
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!run){run=true;setInterval(()=>{si=(si+1)%5;steps.forEach((s,i)=>s.classList.toggle('on',i<si));fill.style.width=si?(Math.min(si-1,3)/3*75)+'%':'0'},1100)}},{threshold:.4}).observe(document.getElementById('steps'));
+// quote calc
+function calc(){const m=+document.querySelector('[data-g=size] .on').dataset.m,j=[...document.querySelectorAll('[data-g=jobs] .on')];let t=j.reduce((a,b)=>a+ +b.dataset.p,0)*m;const disc=j.length>=2?.1:0;t*=1-disc;
+ document.getElementById('tot').textContent='£'+Math.round(t);document.getElementById('save').textContent=disc?'10% off for 2+ jobs':''}
+document.querySelectorAll('.opts').forEach(g=>g.onclick=e=>{if(e.target.tagName!='BUTTON')return;if('single' in g.dataset)g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b==e.target));else e.target.classList.toggle('on');calc()});calc();
+document.getElementById('calc').onsubmit=e=>{e.preventDefault();const T=document.getElementById('toast');T.innerHTML=`<b>Quote saved ✓</b> ${document.getElementById('tot').textContent}. We'd call to confirm a time. (Concept demo, no booking made.)`;T.classList.add('show');setTimeout(()=>T.classList.remove('show'),4200)};
+const ob=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.12});document.querySelectorAll('.rise').forEach(el=>ob.observe(el));
+</script>
+</body></html>
